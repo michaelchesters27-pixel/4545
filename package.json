@@ -1,0 +1,14 @@
+{
+  "name": "xauusd-trigger-proof-bot-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "XAUUSD Liquidity Sweep + OB/FVG strategy with Trigger-Proof trade manager, Netlify + Supabase + MT5 bridge.",
+  "scripts": {
+    "start": "netlify dev",
+    "build": "echo 'Static site - no build step'",
+    "check:functions": "node --check netlify/functions/refresh.js && node --check netlify/functions/lib/strategy-engine.js && node --check netlify/functions/lib/trade-manager.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

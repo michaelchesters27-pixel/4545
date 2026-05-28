@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XAUUSD Trigger-Proof Bot V1</title>
+  <style>
+    :root{--bg:#050814;--panel:#0b1220;--panel2:#101a2e;--line:rgba(148,163,184,.18);--text:#e5edf8;--muted:#93a4b8;--gold:#f7c948;--green:#22c55e;--red:#ef4444;--blue:#38bdf8;--orange:#fb923c;--purple:#a78bfa}*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top left,rgba(247,201,72,.14),transparent 34%),radial-gradient(circle at 84% 8%,rgba(56,189,248,.12),transparent 30%),linear-gradient(135deg,#050814,#091126 48%,#050814);color:var(--text);min-height:100vh}.wrap{max-width:1240px;margin:0 auto;padding:22px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center}.logo{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--gold),#f97316);box-shadow:0 18px 45px rgba(247,201,72,.18);display:grid;place-items:center;color:#111827;font-weight:950}.h1{font-size:clamp(28px,4vw,46px);margin:0;letter-spacing:-.05em;line-height:1;font-weight:950}.sub{margin:6px 0 0;color:var(--muted);font-weight:650}.badge-row{display:flex;gap:8px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:900;color:#dbeafe}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.on{background:var(--green);box-shadow:0 0 0 5px rgba(34,197,94,.12)}.dot.off{background:var(--red);box-shadow:0 0 0 5px rgba(239,68,68,.12)}.grid{display:grid;gap:18px}.hero{grid-template-columns:1.35fr .65fr}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(15,23,42,.93),rgba(2,6,23,.88));border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:22px}.card h2{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}.label{color:var(--muted);font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.09em}.decision{font-size:clamp(29px,4vw,48px);font-weight:950;letter-spacing:-.055em;line-height:1.04;margin:14px 0}.summary{color:var(--muted);line-height:1.48;font-weight:650}.metric{padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}.value{font-size:28px;font-weight:950;margin-top:8px;letter-spacing:-.04em}.small{font-size:12px;color:var(--muted);line-height:1.35}.bar{height:12px;background:rgba(148,163,184,.15);border-radius:99px;overflow:hidden;border:1px solid rgba(148,163,184,.14);margin-top:11px}.fill{height:100%;border-radius:99px;width:0;transition:width .3s}.green{background:linear-gradient(90deg,#16a34a,#22c55e)}.red{background:linear-gradient(90deg,#dc2626,#ef4444)}.blue{background:linear-gradient(90deg,#0284c7,#38bdf8)}.gold{background:linear-gradient(90deg,#eab308,#f7c948)}.purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:14px;padding:12px 14px;font-weight:950;cursor:pointer;background:linear-gradient(180deg,#facc15,#f59e0b);color:#111827;box-shadow:0 16px 35px rgba(245,158,11,.18)}button.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line);box-shadow:none}button.danger{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.28);box-shadow:none}button.good{background:rgba(34,197,94,.16);color:#bbf7d0;border:1px solid rgba(34,197,94,.28);box-shadow:none}button:disabled{opacity:.55;cursor:not-allowed}.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;color:var(--muted);font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}input,select{width:100%;border:1px solid var(--line);background:rgba(2,6,23,.62);color:var(--text);border-radius:14px;padding:12px;outline:none}.switch{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:16px;padding:13px}.switch input{width:auto;transform:scale(1.15)}.switch label{margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.pill{border-radius:999px;padding:5px 8px;font-weight:950;font-size:11px;display:inline-block}.win{background:rgba(34,197,94,.16);color:#bbf7d0}.loss{background:rgba(239,68,68,.16);color:#fecaca}.pending{background:rgba(247,201,72,.16);color:#fde68a}.bluepill{background:rgba(56,189,248,.16);color:#bae6fd}.mutedpill{background:rgba(148,163,184,.16);color:#cbd5e1}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.footer{text-align:center;color:rgba(148,163,184,.75);font-size:12px;margin-top:24px}.notice{border:1px solid rgba(247,201,72,.24);background:rgba(247,201,72,.08);border-radius:18px;padding:14px;color:#fde68a;font-weight:800;line-height:1.45}@media(max-width:980px){.hero,.two,.three,.four{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:14px}.form{grid-template-columns:1fr}.card{padding:16px;border-radius:20px}.hide-sm{display:none}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">TP</div><div><div class="h1">XAUUSD Trigger-Proof Bot V1</div><p class="sub">Liquidity Sweep + Displacement + OB/FVG strategy • Pending stop entry • Proof after trigger</p></div></div>
+    <div class="badge-row">
+      <span class="badge"><span id="statusDot" class="dot"></span><span id="botBadge">Loading</span></span>
+      <span class="badge">Auto <span id="autoBadge">—</span></span>
+      <span class="badge">Mode <span id="modeBadge">—</span></span>
+      <span class="badge">UK time <span id="timeBadge">—</span></span>
+    </div>
+  </div>
+
+  <section class="grid hero">
+    <div class="card">
+      <div class="label">Current Bot Verdict</div>
+      <div id="decisionText" class="decision">Loading…</div>
+      <div id="summaryText" class="summary">Loading backend state.</div>
+      <div class="actions">
+        <button id="runBtn">Run Scan Now</button>
+        <button id="monitorBtn" class="secondary">Monitor Active Trade</button>
+        <button id="refreshBtn" class="secondary">Refresh</button>
+      </div>
+      <div style="height:14px"></div>
+      <div class="notice">Dumb-proof rule: the strategy finds the trade first. When entry triggers, the manager checks if price pushes away. Strong reaction = protect and aim for 1.5R. Weak reaction = cut/tighten before a full stupid loss.</div>
+    </div>
+    <div class="card">
+      <h2>One Active Trade Rule</h2>
+      <div class="metric"><div class="label">Current Slot</div><div id="slotVal" class="value">—</div><div id="slotText" class="small">—</div></div>
+      <div style="height:12px"></div>
+      <div class="metric"><div class="label">Last Update</div><div id="lastVal" class="value" style="font-size:20px">—</div><div class="small">Scheduled scan runs every 5 minutes, but settings decide if a new setup is allowed.</div></div>
+    </div>
+  </section>
+
+  <div style="height:18px"></div>
+  <section class="grid four">
+    <div class="metric"><div class="label">Entry</div><div id="entryVal" class="value">—</div><div id="entryType" class="small">Pending stop only</div></div>
+    <div class="metric"><div class="label">Stop</div><div id="slVal" class="value">—</div><div class="small">Structural SL</div></div>
+    <div class="metric"><div class="label">Proof Level</div><div id="proofVal" class="value">—</div><div class="small">Must hit early</div></div>
+    <div class="metric"><div class="label">Final TP</div><div id="tpVal" class="value">—</div><div class="small">Default 1.5R</div></div>
+  </section>
+
+  <div style="height:18px"></div>
+  <section class="grid two">
+    <div class="card">
+      <h2>Active Setup / Trade</h2>
+      <div class="grid three">
+        <div class="metric"><div class="label">Status</div><div id="tradeStatus" class="value">—</div></div>
+        <div class="metric"><div class="label">Direction</div><div id="tradeDirection" class="value">—</div></div>
+        <div class="metric"><div class="label">Score</div><div id="tradeScore" class="value">—</div></div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="grid two">
+        <div class="metric"><div class="label">Max RR Seen</div><div id="maxRR" class="value">—</div><div class="bar"><div id="rrFill" class="fill green"></div></div></div>
+        <div class="metric"><div class="label">Manager State</div><div id="managerState" class="value">—</div><div id="managerText" class="small">—</div></div>
+      </div>
+      <div class="actions">
+        <button id="protectBtn" class="good">Manual Protect</button>
+        <button id="closeBtn" class="secondary">Close Trade</button>
+        <button id="cancelBtn" class="danger">Cancel Setup</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Runtime Settings</h2>
+      <div class="form">
+        <div><label>Bot ON/OFF</label><select id="bot_enabled"><option value="true">ON</option><option value="false">OFF</option></select></div>
+        <div><label>Auto Trading</label><select id="auto_trading_enabled"><option value="false">OFF</option><option value="true">ON</option></select></div>
+        <div><label>Test Mode</label><select id="test_mode"><option value="true">ON</option><option value="false">OFF</option></select></div>
+        <div><label>Symbol</label><input id="symbol" value="XAU/USD"></div>
+        <div><label>Fixed Lot</label><input id="fixed_lot_size" type="number" step="0.01"></div>
+        <div><label>Max Lot Cap</label><input id="max_lot_size" type="number" step="0.01"></div>
+        <div><label>Max Trades / Day</label><input id="max_trades_per_day" type="number"></div>
+        <div><label>Pending Expiry Minutes</label><input id="pending_expiry_minutes" type="number"></div>
+        <div><label>Min Setup Score</label><input id="min_setup_score" type="number"></div>
+        <div><label>Proof RR</label><input id="proof_rr" type="number" step="0.05"></div>
+        <div><label>Proof Timeout Min</label><input id="proof_timeout_minutes" type="number"></div>
+        <div><label>Protection RR</label><input id="protection_rr" type="number" step="0.05"></div>
+        <div><label>Final TP RR</label><input id="final_tp_rr" type="number" step="0.1"></div>
+        <div><label>Weak Trade Action</label><select id="weak_trade_action"><option>CLOSE_EARLY</option><option>TIGHTEN_ONLY</option><option>HOLD</option></select></div>
+        <div><label>Trail After RR</label><input id="trail_after_rr" type="number" step="0.05"></div>
+        <div><label>Trailing Distance RR</label><input id="trailing_distance_rr" type="number" step="0.05"></div>
+      </div>
+      <div class="actions"><button id="saveBtn">Save Settings</button><button id="resetBtn" class="secondary">Reset Defaults</button></div>
+      <p id="settingsMsg" class="small"></p>
+    </div>
+  </section>
+
+  <div style="height:18px"></div>
+  <section class="card">
+    <h2>Trade History</h2>
+    <div style="overflow:auto"><table><thead><tr><th>Created</th><th>Status</th><th>Dir</th><th>Entry</th><th>SL</th><th>TP</th><th>Max RR</th><th>Result</th><th>Why</th></tr></thead><tbody id="historyBody"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+  </section>
+
+  <div style="height:18px"></div>
+  <section class="card">
+    <h2>Recent Events</h2>
+    <div style="overflow:auto"><table><thead><tr><th>Time</th><th>Type</th><th>Message</th></tr></thead><tbody id="eventsBody"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+  </section>
+
+  <div class="footer">XAUUSD Trigger-Proof Bot V1 • Netlify + Supabase + MT5 Bridge • Demo first, live only after testing</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let STATE = null;
+const fields = ['bot_enabled','auto_trading_enabled','test_mode','symbol','fixed_lot_size','max_lot_size','max_trades_per_day','pending_expiry_minutes','min_setup_score','proof_rr','proof_timeout_minutes','protection_rr','final_tp_rr','weak_trade_action','trail_after_rr','trailing_distance_rr'];
+function ukTime(){ $('timeBadge').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()); }
+setInterval(ukTime,1000); ukTime();
+function fmt(v, dp=2){ if(v===null||v===undefined||v==='') return '—'; const n=Number(v); return Number.isFinite(n)?n.toFixed(dp):String(v); }
+function dateFmt(v){ if(!v) return '—'; return new Date(v).toLocaleString('en-GB',{timeZone:'Europe/London'}); }
+function pill(text, cls){ return `<span class="pill ${cls||'mutedpill'}">${text||'—'}</span>`; }
+function statusClass(s){ if(['WIN','CLOSED'].includes(s))return 'win'; if(['LOSS'].includes(s))return 'loss'; if(['PENDING','PLACED','TRIGGERED'].includes(s))return 'pending'; if(['PROTECTED'].includes(s))return 'bluepill'; return 'mutedpill'; }
+function decisionFrom(state, active){
+  if(!state) return ['Loading…','Loading backend state.'];
+  if(state.status==='OFF') return ['BOT OFF', state.message];
+  if(active){
+    if(active.status==='PENDING'||active.status==='PLACED') return ['PENDING ORDER WAITING', 'The setup exists. Price has not triggered entry yet.'];
+    if(active.status==='TRIGGERED') return ['TRIGGERED — PROVE IT', 'The trade is live. It must reach the proof level soon or the manager will cut/tighten.'];
+    if(active.status==='PROTECTED') return ['PROTECTED — LET IT WORK', 'Price reached proof/protection. Stop has been moved safer.'];
+    if(active.status==='WEAK_REACTION') return ['WEAK REACTION', 'Price failed to push away properly. Manager has queued/handled protection.'];
+  }
+  if(state.status==='NO_SETUP') return ['NO SETUP', state.message || 'No valid sweep/displacement setup yet.'];
+  if(state.status==='OUTSIDE_WINDOW') return ['OUTSIDE TRADING WINDOW', state.message];
+  if(state.status==='PENDING_CREATED') return ['NEW SETUP CREATED', state.message];
+  return [state.status || 'READY', state.message || 'Waiting for scan.'];
+}
+function paint(data){
+  STATE=data;
+  const s=data.settings||{}; const active=data.active_trade; const state=data.state||{};
+  $('statusDot').className='dot '+(s.bot_enabled?'on':'off'); $('botBadge').textContent=s.bot_enabled?'Bot ON':'Bot OFF';
+  $('autoBadge').textContent=s.auto_trading_enabled?'ON':'OFF'; $('modeBadge').textContent=s.test_mode?'TEST':'LIVE';
+  const [d,summary]=decisionFrom(state,active); $('decisionText').textContent=d; $('summaryText').textContent=summary;
+  $('slotVal').textContent=active?'BUSY':'FREE'; $('slotText').textContent=active?'One active setup/trade exists. New ideas are paused.':'No active setup. Scanner can look for next valid trade.';
+  $('lastVal').textContent=state.london_time||dateFmt(state.updated_at)||'—';
+  fields.forEach(f=>{ if($(f) && s[f]!==undefined) $(f).value=String(s[f]); });
+  if(active){
+    $('entryVal').textContent=fmt(active.entry); $('slVal').textContent=fmt(active.current_sl||active.sl); $('proofVal').textContent=fmt(active.proof_price); $('tpVal').textContent=fmt(active.tp);
+    $('entryType').textContent=active.direction==='BUY'?'BUY STOP':'SELL STOP'; $('tradeStatus').innerHTML=pill(active.status,statusClass(active.status)); $('tradeDirection').textContent=active.direction; $('tradeScore').textContent=active.score||'—';
+    const maxRR=Number(active.max_rr_seen||0); $('maxRR').textContent=maxRR.toFixed(2)+'R'; $('rrFill').style.width=Math.min(100,Math.max(0,maxRR/1.5*100))+'%';
+    let m='Waiting'; let mt='Pending order has not triggered yet.';
+    if(active.status==='TRIGGERED'){m='Proof Check';mt='Price must reach '+fmt(active.proof_price)+' before timeout.'}
+    if(active.status==='PROTECTED'){m='Protected';mt='Stop is safer. Final TP is '+fmt(active.tp)}
+    if(active.status==='WEAK_REACTION'){m='Weak';mt='Trade did not behave like a winner.'}
+    $('managerState').textContent=m; $('managerText').textContent=mt;
+  } else {
+    ['entryVal','slVal','proofVal','tpVal','tradeStatus','tradeDirection','tradeScore','maxRR','managerState'].forEach(id=>$(id).textContent='—'); $('rrFill').style.width='0%'; $('managerText').textContent='No active setup.';
+  }
+  paintHistory(data.trades||[]); paintEvents(data.events||[]);
+}
+function paintHistory(trades){
+  if(!trades.length){ $('historyBody').innerHTML='<tr><td colspan="9">No trades yet.</td></tr>'; return; }
+  $('historyBody').innerHTML=trades.map(t=>`<tr><td>${dateFmt(t.created_at)}</td><td>${pill(t.status,statusClass(t.status))}</td><td>${t.direction||'—'}</td><td>${fmt(t.entry)}</td><td>${fmt(t.current_sl||t.sl)}</td><td>${fmt(t.tp)}</td><td>${fmt(t.max_rr_seen||0,2)}R</td><td>${t.result||'—'}</td><td>${(t.strategy_snapshot?.sweep?.level?.name||t.setup_type||'—')}</td></tr>`).join('');
+}
+function paintEvents(events){
+  if(!events.length){ $('eventsBody').innerHTML='<tr><td colspan="3">No events yet.</td></tr>'; return; }
+  $('eventsBody').innerHTML=events.map(e=>`<tr><td>${dateFmt(e.created_at)}</td><td>${pill(e.event_type,'bluepill')}</td><td>${e.message||''}</td></tr>`).join('');
+}
+async function api(path, opts){ const r=await fetch(path, opts); const j=await r.json().catch(()=>({ok:false,error:'Bad JSON'})); if(!j.ok) throw new Error(j.error||'Request failed'); return j; }
+async function load(){ try{ const j=await api('/api/state'); paint(j); }catch(e){ $('decisionText').textContent='BACKEND ERROR'; $('summaryText').textContent=e.message; $('botBadge').textContent='Check env/schema'; } }
+async function runScan(){ $('runBtn').disabled=true; $('summaryText').textContent='Scanning market…'; try{ await api('/api/refresh?source=dashboard'); await load(); }catch(e){ alert(e.message); } finally{ $('runBtn').disabled=false; } }
+async function monitor(){ $('monitorBtn').disabled=true; try{ await api('/api/monitor'); await load(); }catch(e){ alert(e.message); } finally{ $('monitorBtn').disabled=false; } }
+function collectSettings(){ const out={}; fields.forEach(f=>{ const el=$(f); if(!el) return; out[f]=el.value; }); return out; }
+async function saveSettings(){ $('settingsMsg').textContent='Saving…'; try{ await api('/api/save-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collectSettings())}); $('settingsMsg').textContent='Saved.'; await load(); }catch(e){ $('settingsMsg').textContent=e.message; } }
+async function resetSettings(){ if(!confirm('Reset all settings to V1 defaults?')) return; try{ await api('/api/reset-settings',{method:'POST'}); await load(); }catch(e){ alert(e.message); } }
+async function command(action){ try{ await api('/api/manual-command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})}); await load(); }catch(e){ alert(e.message); } }
+$('runBtn').onclick=runScan; $('monitorBtn').onclick=monitor; $('refreshBtn').onclick=load; $('saveBtn').onclick=saveSettings; $('resetBtn').onclick=resetSettings; $('cancelBtn').onclick=()=>command('cancel'); $('closeBtn').onclick=()=>command('close'); $('protectBtn').onclick=()=>command('protect');
+load(); setInterval(load,30000);
+</script>
+</body>
+</html>
